@@ -184,9 +184,7 @@ func (s *Server) createMeeting(c *gin.Context) {
 		return
 	}
 
-	base := strings.TrimRight(
-		env("PUBLIC_BASE_URL", "http://localhost:8080"), "/",
-	)
+	base := strings.TrimRight(env("PUBLIC_BASE_URL", "https://symeet-connect.onrender.com"), "/")
 	link := base + "/invite/" + id
 
 	c.JSON(201, gin.H{
@@ -425,9 +423,7 @@ func (s *Server) notifyWhatsApp(c *gin.Context) {
 	link := strings.TrimSpace(req.Link)
 
 	if link == "" {
-		link = strings.TrimRight(
-			env("PUBLIC_BASE_URL", "http://localhost:8080"), "/",
-		) + "/invite/" + c.Param("id")
+		link = strings.TrimRight(env("PUBLIC_BASE_URL", "https://symeet-connect.onrender.com"), "/") + "/invite/" + c.Param("id")
 	}
 
 	phoneID := os.Getenv("WHATSAPP_PHONE_NUMBER_ID")
