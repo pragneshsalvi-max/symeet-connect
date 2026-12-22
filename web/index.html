@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><link rel="manifest" href="/assets/manifest.webmanifest"><title>SyMeet Connect</title><link rel="stylesheet" href="/assets/style.css"></head>
+<body><header><div class="brand"><span class="logo">S</span><div><b>SyMeet Connect</b><small>Communication workspace</small></div></div><span class="pill">GO · GIN · WEBRTC</span></header>
+<main><section class="hero"><div><p class="eyebrow">MEET WITHOUT THE FRICTION</p><h1>Send an invite.<br><em>Connect instantly.</em></h1><p class="muted">Create a meeting, prepare a WhatsApp invitation and let recipients accept an incoming call from their browser or Android home screen.</p></div><div class="hero-mark">↗</div></section>
+<div class="layout"><section class="panel"><div class="panel-head"><div><p class="eyebrow">NEW SESSION</p><h2>Create invitation</h2></div><span class="live-dot">Ready</span></div>
+<form id="createForm"><label>Recipient WhatsApp number<input id="recipient" placeholder="+91 98765 43210" required></label><label>Meeting title<input id="title" placeholder="Project discussion"></label><label>Message<textarea id="message" rows="4" required placeholder="Hello, please join our discussion..."></textarea></label><button class="primary" type="submit">Generate meeting invitation <span>→</span></button></form>
+<div id="created" class="result hidden"></div></section>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">ACTIVITY</p><h2>Recent meetings</h2></div><button class="quiet" id="refresh">Refresh ↻</button></div><div id="meetings" class="meeting-list"><p class="muted">Loading meetings…</p></div></section></div>
+<section class="footnote"><b>Recipient experience</b><span>Invite opens automatically · incoming call screen · recipient accepts · browser requests camera/microphone permission · video connects.</span></section></main>
+<script src="/assets/app.js"></script><script>if('serviceWorker' in navigator) navigator.serviceWorker.register('/assets/sw.js').catch(()=>{});</script></body></html>
