@@ -1,4 +1,3 @@
-
 package app
 
 import (
@@ -88,9 +87,16 @@ func New() (*Server, error) {
 		c.File("./web/invite.html")
 	})
 	r.GET("/health", func(c *gin.Context) {
+		key := strings.TrimSpace(os.Getenv("LIVEKIT_API_KEY"))
+		secret := strings.TrimSpace(os.Getenv("LIVEKIT_API_SECRET"))
+		livekitURL := strings.TrimSpace(os.Getenv("LIVEKIT_URL"))
+
 		c.JSON(200, gin.H{
-			"ok":      true,
-			"service": "symeet-connect",
+			"ok":                            true,
+			"service":                       "symeet-connect",
+			"livekit_api_key_configured":    key != "",
+			"livekit_api_secret_configured": secret != "",
+			"livekit_url_configured":        livekitURL != "",
 		})
 	})
 
@@ -188,11 +194,11 @@ func (s *Server) createMeeting(c *gin.Context) {
 	link := base + "/invite/" + id
 
 	c.JSON(201, gin.H{
-		"id":          id,
-		"room":        room,
-		"title":       req.Title,
-		"message":     req.Message,
-		"invite_url":  link,
+		"id":         id,
+		"room":       room,
+		"title":      req.Title,
+		"message":    req.Message,
+		"invite_url": link,
 		"whatsapp_url": whatsappURL(
 			req.Recipient,
 			req.Message+"\n\nJoin video meeting: "+link,
